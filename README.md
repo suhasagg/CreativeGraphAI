@@ -250,44 +250,86 @@ docs/             Architecture, verification and operational limitations
 
 This is a **production-oriented reference implementation**, not a certified or load-tested enterprise SaaS. Its local engine and HTTP API are verified. Native LangGraph, Docker, MCP and live model/Adobe calls require integration validation. Storage is SQLite/WAL with tenant-scoped SQL and static role tokens, not a distributed graph database or enterprise identity provider. GraphRAG uses lexical and graph retrieval, not pretrained multimodal embeddings; image ingestion extracts palette, not semantic visual understanding. PDF/video content extraction, C2PA signature verification, AEM/AEP/GenStudio/Workfront connectors, causal learning, live audience ingestion, automatic generation/publishing and Kafka/Kubernetes are future work. Read [operations](docs/OPERATIONS.md) and [verification](docs/VERIFICATION.md) before deployment.
 
-## Google Ads applicability — proposed reference design
+## Google Ads engineering — repository-specific visual design gallery
 
-![Google Ads creative intelligence: proposed architecture and illustrative relationship path](docs/graphics/google-ads-reference.svg)
+Asset lineage and creative operations. Existing versioned DAG lineage, rights review, inherited restrictions and scenario sensitivity; adapt to Ads asset metadata without claiming policy certification. These ten diagrams describe independent conceptual proposals, not live Google integration, production deployment, measured results or affiliation.
 
-Trace asset reuse and rights metadata; Google Ads policy eligibility requires separate verification. This graphic describes a **proposed adaptation**, not an implemented or certified Google Ads integration. Google services shown are conceptual integration points. This independent project is not affiliated with or endorsed by Google. Existing implementation and operational limits remain unchanged.
+### 01. Asset genealogy DAG
 
-## Google Ads engineering — detailed visual reference gallery
+![CreativeGraphAI: Asset genealogy DAG](docs/graphics/google-ads/01-system-architecture.svg)
 
-Eight conceptual diagrams describe proposed Google Ads or Shopping extensions. The knowledge graph and external connectors shown are design targets, not claims of existing integrations, measured results or Google affiliation.
+**Concept and architecture.** Trace multi-parent derivations and downstream campaign usage; enforce acyclic lineage.
 
-### End-to-end reference architecture
+**How to read it.** Nodes are domain entities and links are proposed associations or dependencies. Components: Source image; Cropped asset; Video derivative; Asset group; Search campaign; PMax campaign.
 
-![End-to-end reference architecture](docs/graphics/google-ads/01-system-architecture.svg)
+### 02. Rights inheritance review
 
-### Typed advertising knowledge graph
+![CreativeGraphAI: Rights inheritance review](docs/graphics/google-ads/02-knowledge-graph.svg)
 
-![Typed advertising knowledge graph](docs/graphics/google-ads/02-knowledge-graph.svg)
+**Concept and architecture.** Channel, territory and expiration restrictions must be compatible; missing rights fail review.
 
-### Bounded multi-agent reasoning
+**How to read it.** Branches are separate inputs or analyses that must be reconciled downstream. Components: Derived asset; Source license A; Source license B; Intersect permissions; Manual rights decision.
 
-![Bounded multi-agent reasoning](docs/graphics/google-ads/03-agent-workflow.svg)
+### 03. Brand change blast radius
 
-### Data ingestion and freshness
+![CreativeGraphAI: Brand change blast radius](docs/graphics/google-ads/03-agent-workflow.svg)
 
-![Data ingestion and freshness](docs/graphics/google-ads/04-data-pipeline.svg)
+**Concept and architecture.** A brand metadata change can affect multiple creative descendants; graph paths supply evidence.
 
-### Security and human approval
+**How to read it.** Nodes are domain entities and links are proposed associations or dependencies. Components: Updated logo; Source asset; Derived banner; Video asset; Asset group; Campaign.
 
-![Security and human approval](docs/graphics/google-ads/05-governance.svg)
+### 04. Creative scenario sensitivity
 
-### Retrieval, reasoning and SLO plan
+![CreativeGraphAI: Creative scenario sensitivity](docs/graphics/google-ads/04-data-pipeline.svg)
 
-![Retrieval, reasoning and SLO plan](docs/graphics/google-ads/06-evaluation.svg)
+**Concept and architecture.** Model explicit assumptions, not actual creative uplift or auction predictions.
 
-### Advertising decision walkthrough
+**How to read it.** Compare the individual criteria; cells are not numerical measurements. Components: CTR assumption; CVR assumption; Spend assumption; Revenue estimate; ROAS sensitivity; Uncertainty range.
 
-![Advertising decision walkthrough](docs/graphics/google-ads/07-use-case.svg)
+### 05. Asset ingestion integrity
 
-### Google Cloud deployment blueprint
+![CreativeGraphAI: Asset ingestion integrity](docs/graphics/google-ads/05-governance.svg)
 
-![Google Cloud deployment blueprint](docs/graphics/google-ads/08-cloud-deployment.svg)
+**Concept and architecture.** Existing image validation and digests support provenance; proposed Google metadata is external.
+
+**How to read it.** Read from left to right; preserve evidence and state across stages. Components: Raster validation; Hash content; Extract dimensions; Version lineage; Register evidence.
+
+### 06. Google asset resource mapping
+
+![CreativeGraphAI: Google asset resource mapping](docs/graphics/google-ads/06-evaluation.svg)
+
+**Concept and architecture.** Google metadata does not establish original licensing; maintain independent evidence records.
+
+**How to read it.** The upper row contains sources; the lower row represents mapping and analysis. Components: Ads asset metadata; Asset group linkage; Merchant Center feed; Stable asset identifiers; Lineage graph; Rights review.
+
+### 07. Specialist graph workflow
+
+![CreativeGraphAI: Specialist graph workflow](docs/graphics/google-ads/07-use-case.svg)
+
+**Concept and architecture.** Illustrates selected roles within the existing eight-subgraph design; outputs need validation.
+
+**How to read it.** Branches are separate inputs or analyses that must be reconciled downstream. Components: Creative request; Lineage specialist; Rights specialist; Scenario specialist; Evidence evaluator.
+
+### 08. License expiry timeline
+
+![CreativeGraphAI: License expiry timeline](docs/graphics/google-ads/08-cloud-deployment.svg)
+
+**Concept and architecture.** Inspect validity windows and downstream reuse before proposing any creative changes.
+
+**How to read it.** Read from left to right; preserve evidence and state across stages. Components: Source license granted; Asset derived; Campaign association; License expires; Review required.
+
+### 09. Manual change request
+
+![CreativeGraphAI: Manual change request](docs/graphics/google-ads/09-domain-controls.svg)
+
+**Concept and architecture.** The existing change-request workflow does not publish to Google Ads.
+
+**How to read it.** Read from left to right; preserve evidence and state across stages. Components: Impact finding; Version and digest check; Policy decision; Independent reviewer; Manual outbox.
+
+### 10. Creative test fixtures
+
+![CreativeGraphAI: Creative test fixtures](docs/graphics/google-ads/10-domain-validation.svg)
+
+**Concept and architecture.** Evaluate lineage, inherited restrictions and consistency on synthetic assets.
+
+**How to read it.** Compare the individual criteria; cells are not numerical measurements. Components: Multi-parent lineage; Expired license; Missing evidence; Brand metadata drift; Scenario replay; Review conflict.
