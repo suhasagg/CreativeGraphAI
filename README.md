@@ -255,3 +255,39 @@ This is a **production-oriented reference implementation**, not a certified or l
 ![Google Ads creative intelligence: proposed architecture and illustrative relationship path](docs/graphics/google-ads-reference.svg)
 
 Trace asset reuse and rights metadata; Google Ads policy eligibility requires separate verification. This graphic describes a **proposed adaptation**, not an implemented or certified Google Ads integration. Google services shown are conceptual integration points. This independent project is not affiliated with or endorsed by Google. Existing implementation and operational limits remain unchanged.
+
+## Google Ads engineering — detailed visual reference gallery
+
+Eight conceptual diagrams describe proposed Google Ads or Shopping extensions. The knowledge graph and external connectors shown are design targets, not claims of existing integrations, measured results or Google affiliation.
+
+### End-to-end reference architecture
+
+![End-to-end reference architecture](docs/graphics/google-ads/01-system-architecture.svg)
+
+### Typed advertising knowledge graph
+
+![Typed advertising knowledge graph](docs/graphics/google-ads/02-knowledge-graph.svg)
+
+### Bounded multi-agent reasoning
+
+![Bounded multi-agent reasoning](docs/graphics/google-ads/03-agent-workflow.svg)
+
+### Data ingestion and freshness
+
+![Data ingestion and freshness](docs/graphics/google-ads/04-data-pipeline.svg)
+
+### Security and human approval
+
+![Security and human approval](docs/graphics/google-ads/05-governance.svg)
+
+### Retrieval, reasoning and SLO plan
+
+![Retrieval, reasoning and SLO plan](docs/graphics/google-ads/06-evaluation.svg)
+
+### Advertising decision walkthrough
+
+![Advertising decision walkthrough](docs/graphics/google-ads/07-use-case.svg)
+
+### Google Cloud deployment blueprint
+
+![Google Cloud deployment blueprint](docs/graphics/google-ads/08-cloud-deployment.svg)
