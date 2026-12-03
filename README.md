@@ -27,6 +27,58 @@ A creative asset is more than a file: it can be derived from source photographs,
 | MCP | Read-only stdio tools for rights review and run retrieval, fixed operator-supplied tenant |
 | Deployment | Non-root Docker, Compose, CI test workflow |
 
+## Visual product walkthrough
+
+Repository-owned, self-contained SVG diagrams and charts. Sample metrics use fictional data; these are documentation graphics, not screenshots of the running dashboard.
+
+### Creative knowledge graph
+
+![Creative knowledge graph](docs/creativegraph-visuals/01-creative-knowledge-graph.svg)
+
+Conceptual graph schema connecting original assets, derivatives, campaigns, rights, brand and audiences.
+
+### Multi-agent execution architecture
+
+![Multi-agent execution architecture](docs/creativegraph-visuals/02-agent-architecture.svg)
+
+Native LangGraph design, fan-out/join, evidence replay, bounded retry and independent review.
+
+### Transitive rights intelligence
+
+![Transitive rights intelligence](docs/creativegraph-visuals/03-rights-lineage.svg)
+
+Bundled fictional demo: expired source license blocks two downstream campaigns.
+
+### Creative alternative comparison
+
+![Creative alternative comparison](docs/creativegraph-visuals/08-creative-concept-comparison.svg)
+
+Original schematic illustrations of two campaign concepts; not actual product screenshots or Adobe-generated images.
+
+### Campaign simulation and scenario calculator
+
+![Campaign simulation and scenario calculator](docs/creativegraph-visuals/04-campaign-simulation.svg)
+
+Bundled example results and calculator defaults; static GitHub equivalent of the interactive chat calculator.
+
+### Enterprise brand migration
+
+![Enterprise brand migration](docs/creativegraph-visuals/05-brand-migration.svg)
+
+Six affected assets and four campaigns in the fictional demo.
+
+### Local verification
+
+![Local verification](docs/creativegraph-visuals/06-verification.svg)
+
+Historical test run: 15 passed, one skipped. Refer to the verification report and CI for current status.
+
+### Adobe product alignment
+
+![Adobe product alignment](docs/creativegraph-visuals/07-adobe-alignment.svg)
+
+Subjective product-domain alignment, not an Adobe endorsement or measured market result.
+
 ## Quick start (local, no cloud credentials)
 
 Python 3.11 or 3.12 recommended. From the extracted `creativegraph-ai` directory:
