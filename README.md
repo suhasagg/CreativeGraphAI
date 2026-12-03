@@ -400,3 +400,106 @@ Google integration references: [Google Ads reporting](https://developers.google.
 
 **Outputs, failure handling and validation:** Measure lineage recall, rights refusal, deterministic scenario consistency and approval integrity; no actual Ads performance claims.
 
+## Meta / Facebook engineering — repository-specific visual gallery
+
+**Meta creative lineage, rights and placement review.** Reuse versioned asset DAG, raster validation, rights/brand specialists, scenario sensitivity and independent manual outbox. Add scoped Meta ad creative and placement associations; no automatic publishing or policy certification.
+
+Independent proposed adaptations; no live Meta integration, official affiliation, internal architecture or measured outcomes claimed. Validate API version, app review, permissions and platform terms before implementing.
+
+### 01. Creative variant lineage graph
+
+![CreativeGraphAI: Creative variant lineage graph](docs/graphics/meta-facebook/01-creative-variant-lineage-graph.svg)
+
+**Concept and step-by-step workflow:** Trace source assets through derivatives and ad creative associations, preserving content digest and lineage. Identify reuse across placements.
+
+**Diagram reading guide:** Source image → Feed crop; Source image → Story variant; Source image → Reels concept; Feed crop → Ad creative; Story variant → Ad creative; Reels concept → Ad creative; Ad creative → Campaign. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Extend existing DAG with source-qualified Meta creative/ad IDs and placement associations; keep original asset evidence separate.
+
+**Expected outputs, failure handling and validation:** Reject cycles and missing parents; placement association does not prove rights.
+
+### 02. Derivative rights intersection
+
+![CreativeGraphAI: Derivative rights intersection](docs/graphics/meta-facebook/02-derivative-rights-intersection.svg)
+
+**Concept and step-by-step workflow:** Intersect inherited licensing permissions across image/audio components; verify validity and channel scope at proposed publication time.
+
+**Diagram reading guide:** Proposed creative → Source image rights; Proposed creative → Music rights; Source image rights → Territory and channel review; Music rights → Territory and channel review. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse rights specialist and multi-parent lineage traversal; add explicit audio/creator-license metadata as proposed extension.
+
+**Expected outputs, failure handling and validation:** Expired or missing license denies recommendation; no Meta eligibility certification.
+
+### 03. Brand revision impact graph
+
+![CreativeGraphAI: Brand revision impact graph](docs/graphics/meta-facebook/03-brand-revision-impact-graph.svg)
+
+**Concept and step-by-step workflow:** Propagate brand change through known creative descendants and ad-set associations; identify impacted review cases.
+
+**Diagram reading guide:** Updated brand asset → Feed creative; Updated brand asset → Reels derivative; Updated brand asset → Story derivative; Feed creative → Ad set; Reels derivative → Ad set; Story derivative → Ad set; Ad set → Review case. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse transitive blast-radius analysis and versioned graph; import read-only ad creative mappings.
+
+**Expected outputs, failure handling and validation:** No automatic replacement or publishing; test shared derivatives and stale graph.
+
+### 04. Placement asset ingestion
+
+![CreativeGraphAI: Placement asset ingestion](docs/graphics/meta-facebook/04-placement-asset-ingestion.svg)
+
+**Concept and step-by-step workflow:** Validate real uploaded file, derive digest and metadata, register source/derivative edges, then associate permitted Meta creative metadata.
+
+**Diagram reading guide:** Validate raster → Content hash → Extract dimensions → Record variant lineage → Register ad reference. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse image ingestion and versioned snapshots; add explicit placement-spec checks verified against current docs before implementation.
+
+**Expected outputs, failure handling and validation:** Corrupt file, missing evidence or mismatched digest rejects import.
+
+### 05. Creative fatigue what-if
+
+![CreativeGraphAI: Creative fatigue what-if](docs/graphics/meta-facebook/05-creative-fatigue-what-if.svg)
+
+**Concept and step-by-step workflow:** Apply explicit input assumptions and sensitivity ranges to compare hypothetical placement creative outcomes. Observed reporting is separate from model.
+
+**Diagram reading guide:** Independent dimensions: Frequency assumption; CTR assumption; CVR assumption; Spend; Placement mix; Modeled ROAS. No measured values are implied.
+
+**How to adapt the current repository:** Reuse forecasting engine; introduce Meta aggregate creative report reader and placement parameters.
+
+**Expected outputs, failure handling and validation:** No claim of measured creative lift or proprietary ranking behavior; validate zero spend and probability bounds.
+
+### 06. Creative review specialist branches
+
+![CreativeGraphAI: Creative review specialist branches](docs/graphics/meta-facebook/06-creative-review-specialist-branches.svg)
+
+**Concept and step-by-step workflow:** Run selected specialist analyses on one revision; collect outputs and verify citations and restrictions before proposal.
+
+**Diagram reading guide:** Pinned creative graph → Lineage analysis; Pinned creative graph → Rights analysis; Pinned creative graph → Brand and scenario review; Lineage analysis → Evaluator; Rights analysis → Evaluator; Brand and scenario review → Evaluator. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse native eight-subgraph architecture and fail-closed evaluator; add Meta creative context fields.
+
+**Expected outputs, failure handling and validation:** Missing required specialist or rights evidence fails review; optional model cannot override it.
+
+### 07. Ad creative reference mapping
+
+![CreativeGraphAI: Ad creative reference mapping](docs/graphics/meta-facebook/07-ad-creative-reference-mapping.svg)
+
+**Concept and step-by-step workflow:** Fetch permitted ad creative and ad metadata, normalize account/resource IDs, map to independently owned asset hashes and preserve association provenance.
+
+**Diagram reading guide:** Marketing API metadata → Asset identity map → Placement association → Versioned evidence → Manual proposal. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Add separate read-only adapter alongside creativegraph/adobe.py; do not repurpose Firefly API.
+
+**Expected outputs, failure handling and validation:** Test missing source assets and unsupported breakdowns; no claim of access to original media.
+
+### 08. Creative lifecycle and audit
+
+![CreativeGraphAI: Creative lifecycle and audit](docs/graphics/meta-facebook/08-creative-lifecycle-and-audit.svg)
+
+**Concept and step-by-step workflow:** Bind reviewed change to current graph revision, asset digest and rights state. Invalidate approval after relevant change.
+
+**Diagram reading guide:** Variant registered → Rights validated → Scenario reviewed → Independent decision → Manual export. Arrows indicate proposed processing or dependency relationships, not proof of causality.
+
+**How to adapt the current repository:** Reuse independent review and manual outbox; add Meta proposal schema without live mutation.
+
+**Expected outputs, failure handling and validation:** Test expired license, stale revision and duplicate approval; no automatic ad publication.
+
+Official references: [Marketing API](https://developers.facebook.com/docs/marketing-api/) · [Graph API](https://developers.facebook.com/docs/graph-api/overview/) · [Meta developer docs](https://developers.facebook.com/docs/).
