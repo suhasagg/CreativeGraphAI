@@ -583,3 +583,83 @@ Independent proposed adaptations; no claim of live Microsoft integration, intern
 **Expected outputs, failure handling and validation:** Test stale revision, expired license and duplicate decision; no live ad write.
 
 References: [Microsoft Advertising report types](https://learn.microsoft.com/en-us/advertising/guides/report-types) · [Customer Insights](https://learn.microsoft.com/en-us/dynamics365/customer-insights/) · [Microsoft Graph](https://learn.microsoft.com/en-us/graph/overview).
+
+## Netflix engineering — repository-specific visual gallery
+
+**Netflix-inspired promotional artwork intelligence and media lineage.** Reuse versioned asset DAG, content-addressed raster ingestion, rights and brand specialists, sensitivity engine and manual approval/outbox.
+
+These are independent proposed adaptations informed by public engineering writing, not internal Netflix architectures, private data access, deployed integrations or measured results. All examples use fictional or appropriately licensed data.
+
+### 01. Title artwork genealogy
+
+![CreativeGraphAI: Title artwork genealogy](docs/graphics/netflix/01-title-artwork-genealogy.svg)
+
+**Concept and step-by-step architecture:** Trace source media through extracted still and designed artwork to approved display canvas; preserve digest, timecode and inherited constraints.
+
+**Diagram reading guide:** Authorized title master → Scene still; Scene still → Key art derivative; Key art derivative → Display canvas; Authorized title master → Rights evidence; Rights evidence → Display canvas. Arrows show proposed processing dependencies; the workflow explains conditions and joins.
+
+**How to adapt the current repository:** Extend current creative DAG with title, scene timecode and canvas relationships; actual frame extraction is a new adapter, not implemented raster ingestion.
+
+**Expected outputs, failure handling and validation:** Reject missing parent and expired rights; association is not publication permission.
+
+### 02. Authentic moment candidate selection
+
+![CreativeGraphAI: Authentic moment candidate selection](docs/graphics/netflix/02-authentic-moment-candidate-selection.svg)
+
+**Concept and step-by-step architecture:** Filter poor technical quality and identify representative moments, then suppress visually redundant frames before editorial review. No score overrides rights.
+
+**Diagram reading guide:** Authorized scene frames → Technical quality filter; Authorized scene frames → Narrative relevance; Technical quality filter → Visual deduplication; Narrative relevance → Visual deduplication; Visual deduplication → Editorial shortlist. Arrows show proposed processing dependencies; the workflow explains conditions and joins.
+
+**How to adapt the current repository:** Reuse image validation and asset metadata; add scene-boundary and similarity features via optional media embedding adapter, store candidate evidence in graph.
+
+**Expected outputs, failure handling and validation:** Test near-duplicate frames, misleading scene and missing timecode; no AVA implementation parity.
+
+### 03. Query-aware creative variants
+
+![CreativeGraphAI: Query-aware creative variants](docs/graphics/netflix/03-query-aware-creative-variants.svg)
+
+**Concept and step-by-step architecture:** Rank only eligible variants associated with retrieved title, using explicit context and asset characteristics; default to approved fallback if unavailable.
+
+**Diagram reading guide:** Title artwork set → Variant scoring; Search context → Variant scoring; Rights and maturity constraints → Variant scoring; Variant scoring → Approved preview. Arrows show proposed processing dependencies; the workflow explains conditions and joins.
+
+**How to adapt the current repository:** Reuse brand/rights gates and graph retrieval; add deterministic contextual variant scorer and versioned feature contract.
+
+**Expected outputs, failure handling and validation:** Test incorrect title association and unauthorized variant; no private member signals.
+
+### 04. Artwork change blast radius
+
+![CreativeGraphAI: Artwork change blast radius](docs/graphics/netflix/04-artwork-change-blast-radius.svg)
+
+**Concept and step-by-step architecture:** Traverse descendants of changed source and identify affected placements, deduplicate shared derivatives and invalidate dependent approvals.
+
+**Diagram reading guide:** Revised master asset → Localized art; Revised master asset → Device-specific crop; Localized art → Affected title canvases; Device-specific crop → Affected title canvases; Affected title canvases → Re-review queue. Arrows show proposed processing dependencies; the workflow explains conditions and joins.
+
+**How to adapt the current repository:** Reuse transitive blast-radius analysis, immutable snapshots and review ledger; add title/canvas association metadata.
+
+**Expected outputs, failure handling and validation:** No automatic image replacement or publication; stale approval denied.
+
+### 05. Creative experiment sensitivity
+
+![CreativeGraphAI: Creative experiment sensitivity](docs/graphics/netflix/05-creative-experiment-sensitivity.svg)
+
+**Concept and step-by-step architecture:** Evaluate hypothetical engagement under explicit assumptions and compare with randomized test design; observational impression association is not causal effect.
+
+**Diagram reading guide:** Pinned artwork variants → Impression allocation assumption; Pinned artwork variants → Engagement assumption; Impression allocation assumption → Modeled outcome; Engagement assumption → Modeled outcome; Modeled outcome → Experiment proposal. Arrows show proposed processing dependencies; the workflow explains conditions and joins.
+
+**How to adapt the current repository:** Reuse sensitivity engine with title artwork experiment parameters rather than ad ROAS; add guardrails for diversity and quality.
+
+**Expected outputs, failure handling and validation:** No measured Netflix engagement lift; require controlled evaluation.
+
+### 06. Asset license and delivery review
+
+![CreativeGraphAI: Asset license and delivery review](docs/graphics/netflix/06-asset-license-and-delivery-review.svg)
+
+**Concept and step-by-step architecture:** Check source/derivative rights and scope, bind exact asset and display purpose to review, record manual export only after independent approval.
+
+**Diagram reading guide:** Exact asset digest → Independent reviewer; Inherited license → Independent reviewer; Territory and canvas → Independent reviewer; Independent reviewer → Manual delivery. Arrows show proposed processing dependencies; the workflow explains conditions and joins.
+
+**How to adapt the current repository:** Reuse rights specialists and manual outbox; add media title version and localization metadata, never upload to Netflix.
+
+**Expected outputs, failure handling and validation:** Test license expiration and changed digest; no official certification.
+
+Public inspiration: [Netflix Technology Blog](https://netflixtechblog.com/ava-discovery-view-surfacing-authentic-moments-b8cd145491cc). The reference describes Netflix's published work; the diagrams above are original application proposals for this repository.
