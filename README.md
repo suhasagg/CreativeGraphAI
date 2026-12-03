@@ -249,3 +249,9 @@ docs/             Architecture, verification and operational limitations
 ## Production readiness
 
 This is a **production-oriented reference implementation**, not a certified or load-tested enterprise SaaS. Its local engine and HTTP API are verified. Native LangGraph, Docker, MCP and live model/Adobe calls require integration validation. Storage is SQLite/WAL with tenant-scoped SQL and static role tokens, not a distributed graph database or enterprise identity provider. GraphRAG uses lexical and graph retrieval, not pretrained multimodal embeddings; image ingestion extracts palette, not semantic visual understanding. PDF/video content extraction, C2PA signature verification, AEM/AEP/GenStudio/Workfront connectors, causal learning, live audience ingestion, automatic generation/publishing and Kafka/Kubernetes are future work. Read [operations](docs/OPERATIONS.md) and [verification](docs/VERIFICATION.md) before deployment.
+
+## Google Ads applicability — proposed reference design
+
+![Google Ads creative intelligence: proposed architecture and illustrative relationship path](docs/graphics/google-ads-reference.svg)
+
+Trace asset reuse and rights metadata; Google Ads policy eligibility requires separate verification. This graphic describes a **proposed adaptation**, not an implemented or certified Google Ads integration. Google services shown are conceptual integration points. This independent project is not affiliated with or endorsed by Google. Existing implementation and operational limits remain unchanged.
