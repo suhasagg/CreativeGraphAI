@@ -1,0 +1,199 @@
+# CreativeGraph AI
+
+**Agentic Creative Intelligence OS — graph-grounded creative operations, asset lineage, rights review and campaign scenario intelligence.**
+
+An independent, Adobe-oriented reference implementation. It is not an Adobe product, plugin certification, or an affiliated project. All bundled brands, license references and campaign data are fictional.
+
+## Why it exists
+
+A creative asset is more than a file: it can be derived from source photographs, governed by a brand, deployed across campaigns, and associated with audience segments. CreativeGraph builds a versioned relationship graph around that lifecycle. The system discovers the transitive blast radius of a change, reviews inherited rights and brand metadata, models explicitly supplied campaign assumptions, evaluates evidence consistency, and creates independently reviewed manual change requests.
+
+## Product features
+
+| Capability | Implementation |
+|---|---|
+| Asset genealogy | Directed acyclic lineage, multi-parent derivations, shortest evidence paths |
+| GraphRAG | Lexical cosine ranking + graph reachability; node digests and relationship evidence |
+| Temporal graph | Immutable versioned snapshots, SHA-256 integrity, optimistic concurrency |
+| Image ingestion | Actual raster validation, SHA-256 content addressing, dimensions, dominant palette |
+| Rights intelligence | Expiration, territory, channel, missing evidence, inherited derivative permissions |
+| Brand change | Transitive affected assets/campaigns; logo, tags and palette metadata validation |
+| Campaign forecasting | CTR/CVR scenario sensitivity, revenue, ad spend, ROAS; explicit assumptions |
+| Agent orchestration | Eight native LangGraph specialist subgraphs, fan-out/join, bounded retry; tested local alternative |
+| LLM creative advisor | Optional external OpenAI-compatible-model brief via OpenAI API, allowlisted evidence references; no tools |
+| Governance | Fail-closed policies, independent reviewer, version/digest checks, durable manual outbox |
+| API & UI | FastAPI, responsive dashboard, interactive graph preview, scenario lab, review and ingestion |
+| Adobe Firefly | Explicit opt-in API client for image generation; mocked integration test |
+| MCP | Read-only stdio tools for rights review and run retrieval, fixed operator-supplied tenant |
+| Deployment | Non-root Docker, Compose, CI test workflow |
+
+## Quick start (local, no cloud credentials)
+
+Python 3.11 or 3.12 recommended. From the extracted `creativegraph-ai` directory:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements-local.txt
+cp .env.example .env
+set -a; source .env; set +a
+uvicorn creativegraph.api:create_app --factory --host 127.0.0.1 --port 8000
+```
+
+Open http://127.0.0.1:8000. API schema: http://127.0.0.1:8000/docs. Connect with the admin token from `.env`, select **Load fictional sample**, and run a scenario. The example tokens are public and suitable only for isolated local demonstration. Replace them with independently generated secrets before any other deployment.
+
+To run the real native LangGraph engine, install `requirements.txt` and set `WORKFLOW_ENGINE=langgraph`. This does not silently fall back if LangGraph cannot be imported.
+
+```bash
+pip install -r requirements-dev.txt
+WORKFLOW_ENGINE=langgraph uvicorn creativegraph.api:create_app --factory --host 127.0.0.1 --port 8000
+python -m pytest -q
+```
+
+To start with Compose (native engine):
+
+```bash
+cp .env.example .env
+# Replace tokens before shared use.
+docker compose up --build
+```
+
+The data volume is persisted. The container runs as a non-root user with a read-only root filesystem. Docker build/runtime was not verified in the authoring environment.
+
+## Demo walkthrough
+
+1. **Inherited rights**: select `stock-01`. Its fictional source license expired yesterday. The graph identifies three assets and two campaigns, including a two-hop derivative; both campaign license checks are blocked.
+2. **Brand migration**: select `brand-01`, new logo version `v3`. Six assets and four campaigns are impacted. Current metadata is evaluated against the proposed brand version.
+3. **Creative replacement**: select `hero-01`, replacement `hero-02`, CTR lift 10%, conversion lift 5%, uncertainty 10 percentage points. With fictional campaign data, baseline revenue is $27,000 and scenario revenue is $31,185 (+15.5%). These are arithmetic sensitivity results, not experimentally validated predictions. The proposal is eligible for independent review.
+4. **Human approval**: switch to the separate reviewer token, refresh runs, open the eligible replacement run, enter a review reason and approve. A single manual change request appears in the queue. No Adobe or other external assets are modified.
+5. **Image ingestion**: admin can upload a static PNG/JPEG/WebP. The server validates and stores the bytes and returns dimensions, digest and dominant colors. Link the digest to a graph asset via `PUT /api/graph`. Uploaded image properties do not automatically certify brand compliance.
+
+Run the examples without a server:
+
+```bash
+python -m examples.run_demo
+```
+
+See `examples/sample_results.json` for results from the included local engine. Dates in the sample are generated relative to runtime.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    API[FastAPI and dashboard] --> SNAP[Versioned tenant graph snapshot]
+    SNAP --> SUP[Supervisor]
+    SUP --> IMP[Impact subgraph]
+    IMP --> RET[GraphRAG retrieval subgraph]
+    RET --> RIGHTS[Rights subgraph]
+    RET --> BRAND[Brand subgraph]
+    RET --> FIN[Forecast subgraph]
+    RIGHTS --> JOIN[Evaluator subgraph]
+    BRAND --> JOIN
+    FIN --> JOIN
+    JOIN -->|Replay mismatch: at most one retry| SUP
+    JOIN -->|Finish| POLICY[Policy subgraph]
+    POLICY --> SUMMARY[Synthesis subgraph]
+    SUMMARY --> BRIEF[Optional external LLM advisory]
+    SUMMARY --> RUN[Persist pinned run]
+    RUN --> REVIEW[Independent human review]
+    REVIEW -->|Eligible + current version + correct digest| QUEUE[Manual change queue]
+```
+
+The LangGraph graph uses an explicit join across rights, brand and forecast workers, and narrow subgraph output schemas to avoid parallel state collisions. The supervisor follows a deterministic plan; it is not an unconstrained tool-calling LLM. The optional creative advisor is separate from governance and only receives a bounded text context. No LLM can authorize a change or modify forecast calculations.
+
+### Graph schema
+
+Edges point from dependent to dependency:
+
+```text
+Social crop --DERIVED_FROM--> Banner --DERIVED_FROM--> Original photograph
+Campaign --USES--> Banner
+Asset --GOVERNED_BY--> Brand
+Campaign --TARGETS--> Audience
+```
+
+The graph validator rejects duplicate IDs, invalid edge types, unknown endpoints and lineage cycles. Rights checks traverse all upstream originals of every affected campaign asset independently of the retrieval top-k, avoiding the common mistake of using an incomplete RAG context to establish policy clearance. Evidence path direction follows the original edge, even when traversed in reverse.
+
+### Forecast method
+
+```
+clicks = impressions * clamp(CTR * (1 + CTR_lift), 0, 1)
+conversions = clicks * clamp(CVR * (1 + CVR_lift), 0, 1)
+revenue = conversions * order_value
+ROAS = revenue / ad_spend  (undefined when spend = 0)
+```
+
+CVR is conditional on clicks; amounts are USD. Low/high values apply the supplied sensitivity range to both lift assumptions. They are not statistical confidence intervals. Revenue after ad spend is not profit (other costs are not modeled). Brand/rights reviews use no projected uplift. Forecasts for multi-asset changes do not allocate asset-specific contribution; they are campaign-level scenarios.
+
+## API guide
+
+| Method | Route | Role |
+|---|---|---|
+| GET | `/healthz` | Public health only |
+| GET | `/api/me` | Any authenticated |
+| POST | `/api/demo` | Admin; empty tenant only |
+| GET | `/api/graph?version=1` | Any authenticated |
+| PUT | `/api/graph` | Admin; expected version required |
+| POST | `/api/runs` | Analyst/admin; idempotency key |
+| GET | `/api/runs`, `/api/runs/{id}` | Any authenticated in tenant |
+| POST | `/api/runs/{id}/review` | Independent reviewer |
+| GET | `/api/audit`, `/api/outbox` | Admin/reviewer |
+| POST | `/api/media` | Admin; raw raster bytes, max 5 MiB |
+| GET | `/api/media/{sha}` | Any authenticated in tenant |
+
+Example:
+
+```bash
+export TOKEN=demo-admin-change-me-00000000000000
+curl -X POST http://127.0.0.1:8000/api/demo -H "Authorization: Bearer $TOKEN"
+curl -X POST http://127.0.0.1:8000/api/runs \
+  -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
+  -d '{"scenario":{"question":"Trace inherited license restrictions","target_id":"stock-01","mode":"rights_review"},"idempotency_key":"rights-demo-1"}'
+```
+
+To import a custom graph, submit `{"expected_version":0,"graph":{...}}` to `PUT /api/graph`; see the OpenAPI schema and `creativegraph/demo.py`. To update it, retrieve the latest version and supply that value. A run can pin a historical `graph_version`; historical/obsolete proposals cannot be approved against a changed graph.
+
+## Optional integrations
+
+### External LLM creative advisory
+
+Disabled by default. Explicitly set `ENABLE_EXTERNAL_ADVISORY=true`, `OPENAI_API_KEY` and `OPENAI_MODEL` (a model supporting chat completions JSON output). This sends the question, evidence names/IDs, summary and policy metadata to OpenAI; obtain the organization's data-processing approval first. No raw images, tokens or entire graph are sent by the application, but questions and asset names may contain sensitive information. Output is schema-validated, evidence IDs are checked and model failures do not alter deterministic decisions. Citation entailment and model accuracy are not guaranteed. Do not use the brief as authorization or legal advice.
+
+### Adobe Firefly Services
+
+`creativegraph/adobe.py` implements IMS client-credentials authentication and the Firefly v3 synchronous image generation call. Credentials and entitlements must be provided by the organization through Adobe Developer Console. A manual, separately authorized example (may incur charges):
+
+```python
+from creativegraph.adobe import Firefly
+result = Firefly.from_env().generate('A premium fragrance product still life, emerald and gold palette')
+```
+
+Set `ADOBE_CLIENT_ID` and `ADOBE_CLIENT_SECRET` in the environment. This adapter is not called by the workflow or dashboard and does not publish or modify assets. The user must review generated outputs. Live Adobe access is not verified; mocked transport tests check headers, URLs and request payload.
+
+Official references: [Firefly authentication](https://developer.adobe.com/firefly-services/docs/firefly-api/getting-started/), [Firefly generate tutorial](https://developer.adobe.com/firefly-services/docs/firefly-api/guides/how-tos/firefly-generate-image-api-tutorial), [LangGraph StateGraph](https://reference.langchain.com/python/langgraph/graph/state/StateGraph).
+
+### MCP
+
+After installing the full requirements:
+
+```bash
+MCP_TENANT=demo CREATIVEGRAPH_DB=creativegraph.db python -m creativegraph.mcp_server
+```
+
+Run only as an operator-controlled stdio subprocess with one trusted tenant per process and appropriate filesystem permissions. Tools are `review_asset_rights` and `get_simulation`. Do not expose this stdio service as a multi-tenant network server. MCP live runtime not tested in this environment.
+
+## Repository map
+
+```text
+creativegraph/    API, models, graph engine, workflow, policy, persistence,
+                  image ingestion, Firefly, LLM advisory, MCP, sample data
+web/              HTML, CSS, JavaScript dashboard (no CDN)
+examples/         Executable examples and sample results
+tests/            API, graph, security, media and integration tests
+docs/             Architecture, verification and operational limitations
+.github/          CI workflow
+```
+
+## Production readiness
+
+This is a **production-oriented reference implementation**, not a certified or load-tested enterprise SaaS. Its local engine and HTTP API are verified. Native LangGraph, Docker, MCP and live model/Adobe calls require integration validation. Storage is SQLite/WAL with tenant-scoped SQL and static role tokens, not a distributed graph database or enterprise identity provider. GraphRAG uses lexical and graph retrieval, not pretrained multimodal embeddings; image ingestion extracts palette, not semantic visual understanding. PDF/video content extraction, C2PA signature verification, AEM/AEP/GenStudio/Workfront connectors, causal learning, live audience ingestion, automatic generation/publishing and Kafka/Kubernetes are future work. Read [operations](docs/OPERATIONS.md) and [verification](docs/VERIFICATION.md) before deployment.

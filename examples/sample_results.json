@@ -1,0 +1,1028 @@
+[
+  {
+    "scenario": {
+      "question": "Trace expired source rights",
+      "target_id": "stock-01",
+      "mode": "rights_review",
+      "as_of": "2026-12-03",
+      "replacement_id": null,
+      "new_logo_version": null,
+      "ctr_lift": 0.0,
+      "conversion_lift": 0.0,
+      "uncertainty": 0.1
+    },
+    "attempt": 1,
+    "impact": {
+      "assets": [
+        "banner-01",
+        "social-01",
+        "stock-01"
+      ],
+      "campaigns": [
+        "winter-social",
+        "winter-web"
+      ],
+      "paths": {
+        "stock-01": [],
+        "banner-01": [
+          {
+            "source": "banner-01",
+            "target": "stock-01",
+            "kind": "DERIVED_FROM"
+          }
+        ],
+        "social-01": [
+          {
+            "source": "banner-01",
+            "target": "stock-01",
+            "kind": "DERIVED_FROM"
+          },
+          {
+            "source": "social-01",
+            "target": "banner-01",
+            "kind": "DERIVED_FROM"
+          }
+        ],
+        "winter-web": [
+          {
+            "source": "banner-01",
+            "target": "stock-01",
+            "kind": "DERIVED_FROM"
+          },
+          {
+            "source": "winter-web",
+            "target": "banner-01",
+            "kind": "USES"
+          }
+        ],
+        "winter-social": [
+          {
+            "source": "banner-01",
+            "target": "stock-01",
+            "kind": "DERIVED_FROM"
+          },
+          {
+            "source": "social-01",
+            "target": "banner-01",
+            "kind": "DERIVED_FROM"
+          },
+          {
+            "source": "winter-social",
+            "target": "social-01",
+            "kind": "USES"
+          }
+        ]
+      }
+    },
+    "evidence": {
+      "method": "lexical_cosine_plus_graph",
+      "evidence": [
+        {
+          "id": "stock-01",
+          "name": "Original studio photograph",
+          "score": 0.726579,
+          "path": [],
+          "node_digest": "1ffb7be33e2418c5e5684f88b25759a8dd601800e5ae794965030c89f2e26138"
+        },
+        {
+          "id": "social-01",
+          "name": "Social crop",
+          "score": 0.67733,
+          "path": [],
+          "node_digest": "b3fc7962cbdd4824965275cdfed19a207258f3f7b770d4b7ed83aab122eb4787"
+        },
+        {
+          "id": "banner-01",
+          "name": "Winter campaign banner",
+          "score": 0.676087,
+          "path": [],
+          "node_digest": "28f611e46e47c0b2de44df710ab387e111c2efa184edd8b086ae66ad1c685361"
+        },
+        {
+          "id": "winter-social",
+          "name": "Winter social",
+          "score": 0.65,
+          "path": [],
+          "node_digest": "994351ca5a2eeb3923cf6a80e8444d28c1628b1f030572bc056b1fb6ee75e4f4"
+        },
+        {
+          "id": "winter-web",
+          "name": "Winter e-commerce",
+          "score": 0.65,
+          "path": [],
+          "node_digest": "e1c182a0a41080efb872e3e681a71ebb6d53279d8c336f20ca969b92d5e700d9"
+        },
+        {
+          "id": "aud-01",
+          "name": "Returning customers",
+          "score": 0.325,
+          "path": [
+            {
+              "source": "winter-web",
+              "target": "aud-01",
+              "kind": "TARGETS"
+            }
+          ],
+          "node_digest": "9d41bd6af559ce1d9c989e859047643e5aa18c32dc667a7568d138d19a3ffe2b"
+        },
+        {
+          "id": "aud-02",
+          "name": "New customers",
+          "score": 0.325,
+          "path": [
+            {
+              "source": "winter-social",
+              "target": "aud-02",
+              "kind": "TARGETS"
+            }
+          ],
+          "node_digest": "c73031470379ba42f5268b2b7ad6cfb026dca339c1fc754a9f540025e526ad84"
+        },
+        {
+          "id": "brand-01",
+          "name": "Northstar Fragrance (fictional)",
+          "score": 0.325,
+          "path": [
+            {
+              "source": "banner-01",
+              "target": "brand-01",
+              "kind": "GOVERNED_BY"
+            }
+          ],
+          "node_digest": "52f5677c7452b95231767bb5fa2cfe55976ac41a9e0f0df6a66dbce0718a98e8"
+        },
+        {
+          "id": "legacy-01",
+          "name": "Legacy email design",
+          "score": 0.028022,
+          "path": [],
+          "node_digest": "565e120ee0baa55824d5b7bd1341e4218d0a238aa0ced2bc20239e955ec6d5aa"
+        },
+        {
+          "id": "hero-01",
+          "name": "Current homepage hero",
+          "score": 0.027003,
+          "path": [],
+          "node_digest": "9858b24fe1b6f4e3bb235799150ed9ce3191c05524c203741c9b89635991a9e3"
+        },
+        {
+          "id": "hero-02",
+          "name": "Lifestyle homepage hero",
+          "score": 0.027003,
+          "path": [],
+          "node_digest": "406506d26d724603e57e72399e1f751ad401e5bc1909a8f3fac068876e0eebbe"
+        }
+      ],
+      "truncated": false
+    },
+    "rights": {
+      "checked": 5,
+      "findings": [
+        {
+          "asset_id": "stock-01",
+          "campaign_id": "winter-social",
+          "reasons": [
+            "license expired"
+          ],
+          "path": [
+            {
+              "source": "social-01",
+              "target": "banner-01",
+              "kind": "DERIVED_FROM"
+            },
+            {
+              "source": "banner-01",
+              "target": "stock-01",
+              "kind": "DERIVED_FROM"
+            }
+          ]
+        },
+        {
+          "asset_id": "stock-01",
+          "campaign_id": "winter-web",
+          "reasons": [
+            "license expired"
+          ],
+          "path": [
+            {
+              "source": "banner-01",
+              "target": "stock-01",
+              "kind": "DERIVED_FROM"
+            }
+          ]
+        }
+      ],
+      "clear": false,
+      "basis": "Declared license metadata only; not legal or copyright verification."
+    },
+    "brand": {
+      "checked": 3,
+      "findings": [],
+      "clear": true,
+      "basis": "Declared design metadata; no automated visual brand certification."
+    },
+    "forecast": {
+      "campaigns": [
+        {
+          "campaign_id": "winter-social",
+          "baseline": {
+            "ctr": 0.018,
+            "conversion_rate": 0.02,
+            "clicks": 5400.0,
+            "conversions": 108.0,
+            "revenue_usd": 10800.0,
+            "net_after_ad_spend_usd": 7800.0,
+            "roas": 3.6
+          },
+          "scenario": {
+            "ctr": 0.018,
+            "conversion_rate": 0.02,
+            "clicks": 5400.0,
+            "conversions": 108.0,
+            "revenue_usd": 10800.0,
+            "net_after_ad_spend_usd": 7800.0,
+            "roas": 3.6
+          },
+          "low": {
+            "ctr": 0.018,
+            "conversion_rate": 0.02,
+            "clicks": 5400.0,
+            "conversions": 108.0,
+            "revenue_usd": 10800.0,
+            "net_after_ad_spend_usd": 7800.0,
+            "roas": 3.6
+          },
+          "high": {
+            "ctr": 0.018,
+            "conversion_rate": 0.02,
+            "clicks": 5400.0,
+            "conversions": 108.0,
+            "revenue_usd": 10800.0,
+            "net_after_ad_spend_usd": 7800.0,
+            "roas": 3.6
+          }
+        },
+        {
+          "campaign_id": "winter-web",
+          "baseline": {
+            "ctr": 0.024,
+            "conversion_rate": 0.018,
+            "clicks": 4800.0,
+            "conversions": 86.4,
+            "revenue_usd": 10800.0,
+            "net_after_ad_spend_usd": 8300.0,
+            "roas": 4.32
+          },
+          "scenario": {
+            "ctr": 0.024,
+            "conversion_rate": 0.018,
+            "clicks": 4800.0,
+            "conversions": 86.4,
+            "revenue_usd": 10800.0,
+            "net_after_ad_spend_usd": 8300.0,
+            "roas": 4.32
+          },
+          "low": {
+            "ctr": 0.024,
+            "conversion_rate": 0.018,
+            "clicks": 4800.0,
+            "conversions": 86.4,
+            "revenue_usd": 10800.0,
+            "net_after_ad_spend_usd": 8300.0,
+            "roas": 4.32
+          },
+          "high": {
+            "ctr": 0.024,
+            "conversion_rate": 0.018,
+            "clicks": 4800.0,
+            "conversions": 86.4,
+            "revenue_usd": 10800.0,
+            "net_after_ad_spend_usd": 8300.0,
+            "roas": 4.32
+          }
+        }
+      ],
+      "baseline_usd": 21600.0,
+      "scenario_usd": 21600.0,
+      "low_usd": 21600.0,
+      "high_usd": 21600.0,
+      "delta_usd": 0.0,
+      "assumptions": {
+        "ctr_lift": 0.0,
+        "conversion_lift": 0.0,
+        "uncertainty": 0.1,
+        "currency": "USD",
+        "method": "user-supplied sensitivity; not causal, calibrated, or a confidence interval; fixed impressions, spend and order value"
+      }
+    },
+    "evaluation": {
+      "passed": true,
+      "mismatched_fields": [],
+      "method": "deterministic replay against pinned graph; not independent empirical validation"
+    },
+    "policy": {
+      "eligible_for_review": false,
+      "reasons": [
+        "license coverage missing or invalid",
+        "analysis only; no executable replacement requested",
+        "derivative assets require separate redesign and review"
+      ],
+      "execution": "manual change request only; never auto-publish"
+    },
+    "summary": {
+      "headline": "3 assets and 2 campaigns affected",
+      "mode": "rights_review",
+      "revenue_delta_usd": 0.0,
+      "rights_issues": 2,
+      "brand_issues": 0,
+      "recommendation": "Review findings; no change may be queued.",
+      "evidence_ids": [
+        "stock-01",
+        "social-01",
+        "banner-01",
+        "winter-social",
+        "winter-web",
+        "aud-01",
+        "aud-02",
+        "brand-01",
+        "legacy-01",
+        "hero-01",
+        "hero-02"
+      ]
+    },
+    "engine": "local",
+    "advisory": {
+      "status": "disabled",
+      "note": "Enable explicitly to request an external LLM creative brief."
+    }
+  },
+  {
+    "scenario": {
+      "question": "Estimate revenue sensitivity for a new lifestyle hero",
+      "target_id": "hero-01",
+      "mode": "creative_replacement",
+      "as_of": "2026-12-03",
+      "replacement_id": "hero-02",
+      "new_logo_version": null,
+      "ctr_lift": 0.1,
+      "conversion_lift": 0.05,
+      "uncertainty": 0.1
+    },
+    "attempt": 1,
+    "impact": {
+      "assets": [
+        "hero-01"
+      ],
+      "campaigns": [
+        "homepage"
+      ],
+      "paths": {
+        "hero-01": [],
+        "homepage": [
+          {
+            "source": "homepage",
+            "target": "hero-01",
+            "kind": "USES"
+          }
+        ]
+      }
+    },
+    "evidence": {
+      "method": "lexical_cosine_plus_graph",
+      "evidence": [
+        {
+          "id": "hero-02",
+          "name": "Lifestyle homepage hero",
+          "score": 0.688188,
+          "path": [],
+          "node_digest": "406506d26d724603e57e72399e1f751ad401e5bc1909a8f3fac068876e0eebbe"
+        },
+        {
+          "id": "hero-01",
+          "name": "Current homepage hero",
+          "score": 0.669094,
+          "path": [],
+          "node_digest": "9858b24fe1b6f4e3bb235799150ed9ce3191c05524c203741c9b89635991a9e3"
+        },
+        {
+          "id": "homepage",
+          "name": "Homepage launch",
+          "score": 0.65,
+          "path": [],
+          "node_digest": "07a5590d64a1dd02aeb64beb78ff7f377d6ea7150f8ab2ae975c037334037c2b"
+        },
+        {
+          "id": "aud-02",
+          "name": "New customers",
+          "score": 0.371771,
+          "path": [
+            {
+              "source": "homepage",
+              "target": "aud-02",
+              "kind": "TARGETS"
+            }
+          ],
+          "node_digest": "c73031470379ba42f5268b2b7ad6cfb026dca339c1fc754a9f540025e526ad84"
+        },
+        {
+          "id": "brand-01",
+          "name": "Northstar Fragrance (fictional)",
+          "score": 0.325,
+          "path": [
+            {
+              "source": "hero-01",
+              "target": "brand-01",
+              "kind": "GOVERNED_BY"
+            }
+          ],
+          "node_digest": "52f5677c7452b95231767bb5fa2cfe55976ac41a9e0f0df6a66dbce0718a98e8"
+        },
+        {
+          "id": "stock-01",
+          "name": "Original studio photograph",
+          "score": 0.01805,
+          "path": [],
+          "node_digest": "1ffb7be33e2418c5e5684f88b25759a8dd601800e5ae794965030c89f2e26138"
+        }
+      ],
+      "truncated": false
+    },
+    "rights": {
+      "checked": 1,
+      "findings": [],
+      "clear": true,
+      "basis": "Declared license metadata only; not legal or copyright verification."
+    },
+    "brand": {
+      "checked": 1,
+      "findings": [],
+      "clear": true,
+      "basis": "Declared design metadata; no automated visual brand certification."
+    },
+    "forecast": {
+      "campaigns": [
+        {
+          "campaign_id": "homepage",
+          "baseline": {
+            "ctr": 0.024,
+            "conversion_rate": 0.018,
+            "clicks": 12000.0,
+            "conversions": 216.0,
+            "revenue_usd": 27000.0,
+            "net_after_ad_spend_usd": 19000.0,
+            "roas": 3.375
+          },
+          "scenario": {
+            "ctr": 0.0264,
+            "conversion_rate": 0.0189,
+            "clicks": 13200.0,
+            "conversions": 249.48,
+            "revenue_usd": 31185.0,
+            "net_after_ad_spend_usd": 23185.0,
+            "roas": 3.8981
+          },
+          "low": {
+            "ctr": 0.024,
+            "conversion_rate": 0.0171,
+            "clicks": 12000.0,
+            "conversions": 205.2,
+            "revenue_usd": 25650.0,
+            "net_after_ad_spend_usd": 17650.0,
+            "roas": 3.2062
+          },
+          "high": {
+            "ctr": 0.0288,
+            "conversion_rate": 0.0207,
+            "clicks": 14400.0,
+            "conversions": 298.08,
+            "revenue_usd": 37260.0,
+            "net_after_ad_spend_usd": 29260.0,
+            "roas": 4.6575
+          }
+        }
+      ],
+      "baseline_usd": 27000.0,
+      "scenario_usd": 31185.0,
+      "low_usd": 25650.0,
+      "high_usd": 37260.0,
+      "delta_usd": 4185.0,
+      "assumptions": {
+        "ctr_lift": 0.1,
+        "conversion_lift": 0.05,
+        "uncertainty": 0.1,
+        "currency": "USD",
+        "method": "user-supplied sensitivity; not causal, calibrated, or a confidence interval; fixed impressions, spend and order value"
+      }
+    },
+    "evaluation": {
+      "passed": true,
+      "mismatched_fields": [],
+      "method": "deterministic replay against pinned graph; not independent empirical validation"
+    },
+    "policy": {
+      "eligible_for_review": true,
+      "reasons": [],
+      "execution": "manual change request only; never auto-publish"
+    },
+    "summary": {
+      "headline": "1 assets and 1 campaigns affected",
+      "mode": "creative_replacement",
+      "revenue_delta_usd": 4185.0,
+      "rights_issues": 0,
+      "brand_issues": 0,
+      "recommendation": "Request independent approval for manual replacement.",
+      "evidence_ids": [
+        "hero-02",
+        "hero-01",
+        "homepage",
+        "aud-02",
+        "brand-01",
+        "stock-01"
+      ]
+    },
+    "engine": "local",
+    "advisory": {
+      "status": "disabled",
+      "note": "Enable explicitly to request an external LLM creative brief."
+    }
+  },
+  {
+    "scenario": {
+      "question": "Replace logo version",
+      "target_id": "brand-01",
+      "mode": "brand_change",
+      "as_of": "2026-12-03",
+      "replacement_id": null,
+      "new_logo_version": "v3",
+      "ctr_lift": 0.0,
+      "conversion_lift": 0.0,
+      "uncertainty": 0.1
+    },
+    "attempt": 1,
+    "impact": {
+      "assets": [
+        "banner-01",
+        "hero-01",
+        "hero-02",
+        "legacy-01",
+        "social-01",
+        "stock-01"
+      ],
+      "campaigns": [
+        "email-01",
+        "homepage",
+        "winter-social",
+        "winter-web"
+      ],
+      "paths": {
+        "banner-01": [],
+        "hero-01": [],
+        "hero-02": [],
+        "legacy-01": [],
+        "social-01": [],
+        "stock-01": [],
+        "winter-web": [
+          {
+            "source": "winter-web",
+            "target": "banner-01",
+            "kind": "USES"
+          }
+        ],
+        "homepage": [
+          {
+            "source": "homepage",
+            "target": "hero-01",
+            "kind": "USES"
+          }
+        ],
+        "email-01": [
+          {
+            "source": "email-01",
+            "target": "legacy-01",
+            "kind": "USES"
+          }
+        ],
+        "winter-social": [
+          {
+            "source": "winter-social",
+            "target": "social-01",
+            "kind": "USES"
+          }
+        ]
+      }
+    },
+    "evidence": {
+      "method": "lexical_cosine_plus_graph",
+      "evidence": [
+        {
+          "id": "banner-01",
+          "name": "Winter campaign banner",
+          "score": 0.65,
+          "path": [],
+          "node_digest": "28f611e46e47c0b2de44df710ab387e111c2efa184edd8b086ae66ad1c685361"
+        },
+        {
+          "id": "brand-01",
+          "name": "Northstar Fragrance (fictional)",
+          "score": 0.65,
+          "path": [],
+          "node_digest": "52f5677c7452b95231767bb5fa2cfe55976ac41a9e0f0df6a66dbce0718a98e8"
+        },
+        {
+          "id": "email-01",
+          "name": "Loyalty email",
+          "score": 0.65,
+          "path": [],
+          "node_digest": "76bfebc836d22ce36484bea4f7462eb29908e60fad74ed9b7412c05322f30ad9"
+        },
+        {
+          "id": "hero-01",
+          "name": "Current homepage hero",
+          "score": 0.65,
+          "path": [],
+          "node_digest": "9858b24fe1b6f4e3bb235799150ed9ce3191c05524c203741c9b89635991a9e3"
+        },
+        {
+          "id": "hero-02",
+          "name": "Lifestyle homepage hero",
+          "score": 0.65,
+          "path": [],
+          "node_digest": "406506d26d724603e57e72399e1f751ad401e5bc1909a8f3fac068876e0eebbe"
+        },
+        {
+          "id": "homepage",
+          "name": "Homepage launch",
+          "score": 0.65,
+          "path": [],
+          "node_digest": "07a5590d64a1dd02aeb64beb78ff7f377d6ea7150f8ab2ae975c037334037c2b"
+        },
+        {
+          "id": "legacy-01",
+          "name": "Legacy email design",
+          "score": 0.65,
+          "path": [],
+          "node_digest": "565e120ee0baa55824d5b7bd1341e4218d0a238aa0ced2bc20239e955ec6d5aa"
+        },
+        {
+          "id": "social-01",
+          "name": "Social crop",
+          "score": 0.65,
+          "path": [],
+          "node_digest": "b3fc7962cbdd4824965275cdfed19a207258f3f7b770d4b7ed83aab122eb4787"
+        },
+        {
+          "id": "stock-01",
+          "name": "Original studio photograph",
+          "score": 0.65,
+          "path": [],
+          "node_digest": "1ffb7be33e2418c5e5684f88b25759a8dd601800e5ae794965030c89f2e26138"
+        },
+        {
+          "id": "winter-social",
+          "name": "Winter social",
+          "score": 0.65,
+          "path": [],
+          "node_digest": "994351ca5a2eeb3923cf6a80e8444d28c1628b1f030572bc056b1fb6ee75e4f4"
+        },
+        {
+          "id": "winter-web",
+          "name": "Winter e-commerce",
+          "score": 0.65,
+          "path": [],
+          "node_digest": "e1c182a0a41080efb872e3e681a71ebb6d53279d8c336f20ca969b92d5e700d9"
+        },
+        {
+          "id": "aud-01",
+          "name": "Returning customers",
+          "score": 0.325,
+          "path": [
+            {
+              "source": "email-01",
+              "target": "aud-01",
+              "kind": "TARGETS"
+            }
+          ],
+          "node_digest": "9d41bd6af559ce1d9c989e859047643e5aa18c32dc667a7568d138d19a3ffe2b"
+        },
+        {
+          "id": "aud-02",
+          "name": "New customers",
+          "score": 0.325,
+          "path": [
+            {
+              "source": "homepage",
+              "target": "aud-02",
+              "kind": "TARGETS"
+            }
+          ],
+          "node_digest": "c73031470379ba42f5268b2b7ad6cfb026dca339c1fc754a9f540025e526ad84"
+        }
+      ],
+      "truncated": false
+    },
+    "rights": {
+      "checked": 7,
+      "findings": [
+        {
+          "asset_id": "stock-01",
+          "campaign_id": "winter-social",
+          "reasons": [
+            "license expired"
+          ],
+          "path": [
+            {
+              "source": "social-01",
+              "target": "banner-01",
+              "kind": "DERIVED_FROM"
+            },
+            {
+              "source": "banner-01",
+              "target": "stock-01",
+              "kind": "DERIVED_FROM"
+            }
+          ]
+        },
+        {
+          "asset_id": "stock-01",
+          "campaign_id": "winter-web",
+          "reasons": [
+            "license expired"
+          ],
+          "path": [
+            {
+              "source": "banner-01",
+              "target": "stock-01",
+              "kind": "DERIVED_FROM"
+            }
+          ]
+        }
+      ],
+      "clear": false,
+      "basis": "Declared license metadata only; not legal or copyright verification."
+    },
+    "brand": {
+      "checked": 6,
+      "findings": [
+        {
+          "asset_id": "banner-01",
+          "brand_id": "brand-01",
+          "reasons": [
+            "logo version mismatch"
+          ]
+        },
+        {
+          "asset_id": "hero-01",
+          "brand_id": "brand-01",
+          "reasons": [
+            "logo version mismatch"
+          ]
+        },
+        {
+          "asset_id": "hero-02",
+          "brand_id": "brand-01",
+          "reasons": [
+            "logo version mismatch"
+          ]
+        },
+        {
+          "asset_id": "legacy-01",
+          "brand_id": "brand-01",
+          "reasons": [
+            "logo version mismatch"
+          ]
+        },
+        {
+          "asset_id": "social-01",
+          "brand_id": "brand-01",
+          "reasons": [
+            "logo version mismatch"
+          ]
+        },
+        {
+          "asset_id": "stock-01",
+          "brand_id": "brand-01",
+          "reasons": [
+            "logo version mismatch"
+          ]
+        }
+      ],
+      "clear": false,
+      "basis": "Declared design metadata; no automated visual brand certification."
+    },
+    "forecast": {
+      "campaigns": [
+        {
+          "campaign_id": "email-01",
+          "baseline": {
+            "ctr": 0.04,
+            "conversion_rate": 0.035,
+            "clicks": 3200.0,
+            "conversions": 112.0,
+            "revenue_usd": 11200.0,
+            "net_after_ad_spend_usd": 10800.0,
+            "roas": 28.0
+          },
+          "scenario": {
+            "ctr": 0.04,
+            "conversion_rate": 0.035,
+            "clicks": 3200.0,
+            "conversions": 112.0,
+            "revenue_usd": 11200.0,
+            "net_after_ad_spend_usd": 10800.0,
+            "roas": 28.0
+          },
+          "low": {
+            "ctr": 0.04,
+            "conversion_rate": 0.035,
+            "clicks": 3200.0,
+            "conversions": 112.0,
+            "revenue_usd": 11200.0,
+            "net_after_ad_spend_usd": 10800.0,
+            "roas": 28.0
+          },
+          "high": {
+            "ctr": 0.04,
+            "conversion_rate": 0.035,
+            "clicks": 3200.0,
+            "conversions": 112.0,
+            "revenue_usd": 11200.0,
+            "net_after_ad_spend_usd": 10800.0,
+            "roas": 28.0
+          }
+        },
+        {
+          "campaign_id": "homepage",
+          "baseline": {
+            "ctr": 0.024,
+            "conversion_rate": 0.018,
+            "clicks": 12000.0,
+            "conversions": 216.0,
+            "revenue_usd": 27000.0,
+            "net_after_ad_spend_usd": 19000.0,
+            "roas": 3.375
+          },
+          "scenario": {
+            "ctr": 0.024,
+            "conversion_rate": 0.018,
+            "clicks": 12000.0,
+            "conversions": 216.0,
+            "revenue_usd": 27000.0,
+            "net_after_ad_spend_usd": 19000.0,
+            "roas": 3.375
+          },
+          "low": {
+            "ctr": 0.024,
+            "conversion_rate": 0.018,
+            "clicks": 12000.0,
+            "conversions": 216.0,
+            "revenue_usd": 27000.0,
+            "net_after_ad_spend_usd": 19000.0,
+            "roas": 3.375
+          },
+          "high": {
+            "ctr": 0.024,
+            "conversion_rate": 0.018,
+            "clicks": 12000.0,
+            "conversions": 216.0,
+            "revenue_usd": 27000.0,
+            "net_after_ad_spend_usd": 19000.0,
+            "roas": 3.375
+          }
+        },
+        {
+          "campaign_id": "winter-social",
+          "baseline": {
+            "ctr": 0.018,
+            "conversion_rate": 0.02,
+            "clicks": 5400.0,
+            "conversions": 108.0,
+            "revenue_usd": 10800.0,
+            "net_after_ad_spend_usd": 7800.0,
+            "roas": 3.6
+          },
+          "scenario": {
+            "ctr": 0.018,
+            "conversion_rate": 0.02,
+            "clicks": 5400.0,
+            "conversions": 108.0,
+            "revenue_usd": 10800.0,
+            "net_after_ad_spend_usd": 7800.0,
+            "roas": 3.6
+          },
+          "low": {
+            "ctr": 0.018,
+            "conversion_rate": 0.02,
+            "clicks": 5400.0,
+            "conversions": 108.0,
+            "revenue_usd": 10800.0,
+            "net_after_ad_spend_usd": 7800.0,
+            "roas": 3.6
+          },
+          "high": {
+            "ctr": 0.018,
+            "conversion_rate": 0.02,
+            "clicks": 5400.0,
+            "conversions": 108.0,
+            "revenue_usd": 10800.0,
+            "net_after_ad_spend_usd": 7800.0,
+            "roas": 3.6
+          }
+        },
+        {
+          "campaign_id": "winter-web",
+          "baseline": {
+            "ctr": 0.024,
+            "conversion_rate": 0.018,
+            "clicks": 4800.0,
+            "conversions": 86.4,
+            "revenue_usd": 10800.0,
+            "net_after_ad_spend_usd": 8300.0,
+            "roas": 4.32
+          },
+          "scenario": {
+            "ctr": 0.024,
+            "conversion_rate": 0.018,
+            "clicks": 4800.0,
+            "conversions": 86.4,
+            "revenue_usd": 10800.0,
+            "net_after_ad_spend_usd": 8300.0,
+            "roas": 4.32
+          },
+          "low": {
+            "ctr": 0.024,
+            "conversion_rate": 0.018,
+            "clicks": 4800.0,
+            "conversions": 86.4,
+            "revenue_usd": 10800.0,
+            "net_after_ad_spend_usd": 8300.0,
+            "roas": 4.32
+          },
+          "high": {
+            "ctr": 0.024,
+            "conversion_rate": 0.018,
+            "clicks": 4800.0,
+            "conversions": 86.4,
+            "revenue_usd": 10800.0,
+            "net_after_ad_spend_usd": 8300.0,
+            "roas": 4.32
+          }
+        }
+      ],
+      "baseline_usd": 59800.0,
+      "scenario_usd": 59800.0,
+      "low_usd": 59800.0,
+      "high_usd": 59800.0,
+      "delta_usd": 0.0,
+      "assumptions": {
+        "ctr_lift": 0.0,
+        "conversion_lift": 0.0,
+        "uncertainty": 0.1,
+        "currency": "USD",
+        "method": "user-supplied sensitivity; not causal, calibrated, or a confidence interval; fixed impressions, spend and order value"
+      }
+    },
+    "evaluation": {
+      "passed": true,
+      "mismatched_fields": [],
+      "method": "deterministic replay against pinned graph; not independent empirical validation"
+    },
+    "policy": {
+      "eligible_for_review": false,
+      "reasons": [
+        "license coverage missing or invalid",
+        "brand compliance incomplete",
+        "analysis only; no executable replacement requested",
+        "derivative assets require separate redesign and review"
+      ],
+      "execution": "manual change request only; never auto-publish"
+    },
+    "summary": {
+      "headline": "6 assets and 4 campaigns affected",
+      "mode": "brand_change",
+      "revenue_delta_usd": 0.0,
+      "rights_issues": 2,
+      "brand_issues": 6,
+      "recommendation": "Review findings; no change may be queued.",
+      "evidence_ids": [
+        "banner-01",
+        "brand-01",
+        "email-01",
+        "hero-01",
+        "hero-02",
+        "homepage",
+        "legacy-01",
+        "social-01",
+        "stock-01",
+        "winter-social",
+        "winter-web",
+        "aud-01",
+        "aud-02"
+      ]
+    },
+    "engine": "local",
+    "advisory": {
+      "status": "disabled",
+      "note": "Enable explicitly to request an external LLM creative brief."
+    }
+  }
+]
