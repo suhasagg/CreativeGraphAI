@@ -503,3 +503,83 @@ Independent proposed adaptations; no live Meta integration, official affiliation
 **Expected outputs, failure handling and validation:** Test expired license, stale revision and duplicate approval; no automatic ad publication.
 
 Official references: [Marketing API](https://developers.facebook.com/docs/marketing-api/) · [Graph API](https://developers.facebook.com/docs/graph-api/overview/) · [Meta developer docs](https://developers.facebook.com/docs/).
+
+## Microsoft / Azure engineering — repository-specific visual gallery
+
+**Microsoft Advertising asset lineage and brand governance.** Reuse versioned DAG, image validation, rights and brand checks, scenario sensitivity and manual outbox. Add scoped campaign/asset metadata and proposed Azure Blob Storage asset references, not live publishing.
+
+Independent proposed adaptations; no claim of live Microsoft integration, internal architecture, certification or measured results.
+
+### 01. Asset group lineage graph
+
+![CreativeGraphAI: Asset group lineage graph](docs/graphics/microsoft-azure/01-asset-group-lineage-graph.svg)
+
+**Concept and step-by-step workflow:** Trace source-to-derivative lineage and campaign associations; preserve digest and revision, identify shared asset dependencies. Associations describe use, not permission.
+
+**Diagram reading guide:** Source asset → Search image variant; Source asset → PMax asset variant; Search image variant → Asset group; PMax asset variant → Asset group; Asset group → Campaign association. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Extend existing creative DAG with Microsoft Advertising asset group/resource IDs and source-qualified metadata; keep ownership evidence separate.
+
+**Expected outputs, failure handling and validation:** Reject cycles and missing parents; no claim of API access to original asset bytes.
+
+### 02. Rights and brand review
+
+![CreativeGraphAI: Rights and brand review](docs/graphics/microsoft-azure/02-rights-and-brand-review.svg)
+
+**Concept and step-by-step workflow:** Inspect inherited source rights and brand restrictions, intersect allowed scope and validity, require independent review for unresolved conflict.
+
+**Diagram reading guide:** Derivative candidate → Source license; Derivative candidate → Brand metadata; Source license → Restriction intersection; Brand metadata → Restriction intersection; Restriction intersection → Reviewed result. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse rights/brand specialists and multi-parent DAG traversal; add channel/territory/license metadata independently of Advertising reports.
+
+**Expected outputs, failure handling and validation:** Missing or expired license fails review; no official Microsoft ad approval certification.
+
+### 03. Blob-backed asset ingestion
+
+![CreativeGraphAI: Blob-backed asset ingestion](docs/graphics/microsoft-azure/03-blob-backed-asset-ingestion.svg)
+
+**Concept and step-by-step workflow:** Validate raster and size, hash bytes, persist versioned authorized object reference, register lineage and promote snapshot after consistency checks.
+
+**Diagram reading guide:** Authorized image → Validate raster and digest; Validate raster and digest → Versioned blob reference; Versioned blob reference → Lineage record; Lineage record → Graph promotion. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse image validation/content-addressed ingestion; add Azure Blob Storage adapter with private access and retention policy, not arbitrary public URL ingestion.
+
+**Expected outputs, failure handling and validation:** Corrupt image, mismatched digest or missing object denies import; test replay.
+
+### 04. Asset replacement blast radius
+
+![CreativeGraphAI: Asset replacement blast radius](docs/graphics/microsoft-azure/04-asset-replacement-blast-radius.svg)
+
+**Concept and step-by-step workflow:** Traverse descendants and campaign associations to identify impacted definitions after source-brand revision; deduplicate affected groups and check rights.
+
+**Diagram reading guide:** Brand revision → Derived Search asset; Brand revision → Derived PMax asset; Derived Search asset → Affected asset groups; Derived PMax asset → Affected asset groups; Affected asset groups → Review case. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse graph blast-radius and versioned brand validation; add permitted read-only campaign asset associations.
+
+**Expected outputs, failure handling and validation:** No automatic asset replacement; stale graph invalidates review.
+
+### 05. Creative performance scenario
+
+![CreativeGraphAI: Creative performance scenario](docs/graphics/microsoft-azure/05-creative-performance-scenario.svg)
+
+**Concept and step-by-step workflow:** Calculate hypothetical outcomes from explicit CTR/CVR/spend assumptions and sweep ranges, compare modeled ROAS. Historical reports remain separate observations.
+
+**Diagram reading guide:** Pinned creative set → CTR assumption; Pinned creative set → Conversion assumption; CTR assumption → Spend and value model; Conversion assumption → Spend and value model; Spend and value model → Sensitivity output. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse forecasting and sensitivity engine; add Microsoft Reporting adapter and normalized creative-level metrics only where supported.
+
+**Expected outputs, failure handling and validation:** Reject invalid probabilities and zero-denominator metrics; no measured lift or internal bidding model.
+
+### 06. Creative review and validation
+
+![CreativeGraphAI: Creative review and validation](docs/graphics/microsoft-azure/06-creative-review-and-validation.svg)
+
+**Concept and step-by-step workflow:** Bind change proposal to exact version and asset digest, validate restrictions and independent role, record manual export and replay audit.
+
+**Diagram reading guide:** Cited proposal → Rights and digest checks; Rights and digest checks → Reviewer decision; Reviewer decision → Manual outbox; Manual outbox → Audit replay. Arrows describe proposed processing/dependencies, with branching semantics explained above.
+
+**How to adapt the current repository:** Reuse governance and manual outbox; attach Microsoft resource references without implementing publication.
+
+**Expected outputs, failure handling and validation:** Test stale revision, expired license and duplicate decision; no live ad write.
+
+References: [Microsoft Advertising report types](https://learn.microsoft.com/en-us/advertising/guides/report-types) · [Customer Insights](https://learn.microsoft.com/en-us/dynamics365/customer-insights/) · [Microsoft Graph](https://learn.microsoft.com/en-us/graph/overview).
