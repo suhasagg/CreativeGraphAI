@@ -254,6 +254,12 @@ This is a **production-oriented reference implementation**, not a certified or l
 
 Asset lineage and creative operations. Existing versioned DAG lineage, rights review, inherited restrictions and scenario sensitivity; adapt to Ads asset metadata without claiming policy certification. These ten diagrams describe independent conceptual proposals, not live Google integration, production deployment, measured results or affiliation.
 
+### Adaptation strategy for the current repository
+
+Reuse creativegraph's versioned DAG, image validation/content addressing, rights/brand specialists, scenario sensitivity and manual outbox. Add Google Ads asset, asset-group and campaign associations through a read-only adapter, not a Firefly replacement or live publishing tool.
+
+Google integration references: [Google Ads reporting](https://developers.google.com/google-ads/api/docs/reporting/uireports) · [GA4 Data API](https://developers.google.com/analytics/devguides/reporting/data/v1) · [Merchant API](https://developers.google.com/merchant/api/guides/products/overview). These are proposed adapter contracts; live data access and field compatibility must be validated separately.
+
 ### 01. Asset genealogy DAG
 
 ![CreativeGraphAI: Asset genealogy DAG](docs/graphics/google-ads/01-system-architecture.svg)
@@ -261,6 +267,12 @@ Asset lineage and creative operations. Existing versioned DAG lineage, rights re
 **Concept and architecture.** Trace multi-parent derivations and downstream campaign usage; enforce acyclic lineage.
 
 **How to read it.** Nodes are domain entities and links are proposed associations or dependencies. Components: Source image; Cropped asset; Video derivative; Asset group; Search campaign; PMax campaign.
+
+**Step-by-step workflow:** Start from source asset and derivative IDs, follow multi-parent lineage edges to downstream asset groups and campaigns, collect shortest evidence paths and identify reuse.
+
+**How to adapt the current repository:** Reuse existing versioned lineage DAG and digest checks; extend typed asset/campaign metadata with Google resource IDs and import provenance.
+
+**Outputs, failure handling and validation:** Reject cycles, orphan edges and duplicate identities; test multi-parent lineage and downstream reachability.
 
 ### 02. Rights inheritance review
 
@@ -270,6 +282,12 @@ Asset lineage and creative operations. Existing versioned DAG lineage, rights re
 
 **How to read it.** Branches are separate inputs or analyses that must be reconciled downstream. Components: Derived asset; Source license A; Source license B; Intersect permissions; Manual rights decision.
 
+**Step-by-step workflow:** For each source license check validity window, channel, territory and derivative permission; intersect inherited restrictions and flag missing evidence before recommendation.
+
+**How to adapt the current repository:** Reuse current rights specialist and graph traversal; map Ads channel association separately from independently maintained license evidence.
+
+**Outputs, failure handling and validation:** Test expired and contradictory licenses; Google asset presence does not establish usage rights or policy approval.
+
 ### 03. Brand change blast radius
 
 ![CreativeGraphAI: Brand change blast radius](docs/graphics/google-ads/03-agent-workflow.svg)
@@ -277,6 +295,12 @@ Asset lineage and creative operations. Existing versioned DAG lineage, rights re
 **Concept and architecture.** A brand metadata change can affect multiple creative descendants; graph paths supply evidence.
 
 **How to read it.** Nodes are domain entities and links are proposed associations or dependencies. Components: Updated logo; Source asset; Derived banner; Video asset; Asset group; Campaign.
+
+**Step-by-step workflow:** Given a logo or brand metadata revision, traverse descendants to identify creative derivatives and linked campaigns, then flag policy checks requiring review.
+
+**How to adapt the current repository:** Reuse transitive blast-radius and brand metadata validation; import read-only Ads asset associations as versioned graph edges.
+
+**Outputs, failure handling and validation:** Test shared derivative, multi-parent path and changed graph revision; report impacted candidates without automatically replacing assets.
 
 ### 04. Creative scenario sensitivity
 
@@ -286,6 +310,12 @@ Asset lineage and creative operations. Existing versioned DAG lineage, rights re
 
 **How to read it.** Compare the individual criteria; cells are not numerical measurements. Components: CTR assumption; CVR assumption; Spend assumption; Revenue estimate; ROAS sensitivity; Uncertainty range.
 
+**Step-by-step workflow:** Set explicit CTR, CVR, spend and value assumptions, compute modeled conversions/revenue and ROAS, then vary inputs to show sensitivity.
+
+**How to adapt the current repository:** Reuse current forecasting/sensitivity engine; add optional aggregate Ads historical reference values with metric definition and source timestamp.
+
+**Outputs, failure handling and validation:** Guard zero spend and invalid probabilities; report conditional scenarios, not actual creative uplift or auction outcomes.
+
 ### 05. Asset ingestion integrity
 
 ![CreativeGraphAI: Asset ingestion integrity](docs/graphics/google-ads/05-governance.svg)
@@ -293,6 +323,12 @@ Asset lineage and creative operations. Existing versioned DAG lineage, rights re
 **Concept and architecture.** Existing image validation and digests support provenance; proposed Google metadata is external.
 
 **How to read it.** Read from left to right; preserve evidence and state across stages. Components: Raster validation; Hash content; Extract dimensions; Version lineage; Register evidence.
+
+**Step-by-step workflow:** Validate uploaded raster format and size, hash bytes, extract dimensions/palette and create content-addressed asset record, then validate lineage before committing version.
+
+**How to adapt the current repository:** Reuse actual image ingestion and versioned snapshot code; add Ads asset metadata as separate reference, not assumed access to original files.
+
+**Outputs, failure handling and validation:** Test corrupt images, duplicate content, oversized uploads and mismatched digest; do not trust arbitrary remote asset URLs.
 
 ### 06. Google asset resource mapping
 
@@ -302,6 +338,12 @@ Asset lineage and creative operations. Existing versioned DAG lineage, rights re
 
 **How to read it.** The upper row contains sources; the lower row represents mapping and analysis. Components: Ads asset metadata; Asset group linkage; Merchant Center feed; Stable asset identifiers; Lineage graph; Rights review.
 
+**Step-by-step workflow:** Read permitted asset, asset-group and campaign relationship metadata; map stable IDs and optional approved catalog records into typed graph without assuming source-image licenses.
+
+**How to adapt the current repository:** Add proposed Google adapter parallel to creativegraph/adobe.py, which is an Adobe Firefly boundary. Maintain independent rights records and source contracts.
+
+**Outputs, failure handling and validation:** Validate supported resource/field combinations, duplicate associations and missing license; do not infer Google policy eligibility.
+
 ### 07. Specialist graph workflow
 
 ![CreativeGraphAI: Specialist graph workflow](docs/graphics/google-ads/07-use-case.svg)
@@ -309,6 +351,12 @@ Asset lineage and creative operations. Existing versioned DAG lineage, rights re
 **Concept and architecture.** Illustrates selected roles within the existing eight-subgraph design; outputs need validation.
 
 **How to read it.** Branches are separate inputs or analyses that must be reconciled downstream. Components: Creative request; Lineage specialist; Rights specialist; Scenario specialist; Evidence evaluator.
+
+**Step-by-step workflow:** Pin graph version, dispatch relevant lineage, rights and scenario specialists, join narrow outputs, evaluate evidence/replay, synthesize and optionally create manual review request.
+
+**How to adapt the current repository:** Reuse existing eight-specialist LangGraph architecture; diagram illustrates selected capabilities, not replacement of other branches.
+
+**Outputs, failure handling and validation:** Test graph revision mismatch, failed branch and malformed LLM evidence reference; fail closed before manual outbox.
 
 ### 08. License expiry timeline
 
@@ -318,6 +366,12 @@ Asset lineage and creative operations. Existing versioned DAG lineage, rights re
 
 **How to read it.** Read from left to right; preserve evidence and state across stages. Components: Source license granted; Asset derived; Campaign association; License expires; Review required.
 
+**Step-by-step workflow:** Track original license grant, derivative creation, campaign association and expiration dates. Evaluate all inherited restrictions at proposed use time.
+
+**How to adapt the current repository:** Reuse temporal metadata and rights review; add source refresh timestamps and expiration reminders only as proposed extension.
+
+**Outputs, failure handling and validation:** Test future-dated, expired and missing licenses; never assume an already running ad remains legally eligible.
+
 ### 09. Manual change request
 
 ![CreativeGraphAI: Manual change request](docs/graphics/google-ads/09-domain-controls.svg)
@@ -326,6 +380,12 @@ Asset lineage and creative operations. Existing versioned DAG lineage, rights re
 
 **How to read it.** Read from left to right; preserve evidence and state across stages. Components: Impact finding; Version and digest check; Policy decision; Independent reviewer; Manual outbox.
 
+**Step-by-step workflow:** Create proposal from impact findings, pin expected graph version/digest, evaluate rights and brand constraints, require independent reviewer and record manual outbox.
+
+**How to adapt the current repository:** Reuse current governance and reviewer workflow; add proposed asset-group identifiers to review payload, not external mutation execution.
+
+**Outputs, failure handling and validation:** Reject stale or changed payload, role conflict and duplicate decision; no Google Ads publication occurs.
+
 ### 10. Creative test fixtures
 
 ![CreativeGraphAI: Creative test fixtures](docs/graphics/google-ads/10-domain-validation.svg)
@@ -333,3 +393,10 @@ Asset lineage and creative operations. Existing versioned DAG lineage, rights re
 **Concept and architecture.** Evaluate lineage, inherited restrictions and consistency on synthetic assets.
 
 **How to read it.** Compare the individual criteria; cells are not numerical measurements. Components: Multi-parent lineage; Expired license; Missing evidence; Brand metadata drift; Scenario replay; Review conflict.
+
+**Step-by-step workflow:** Construct synthetic multi-parent assets, expired license, missing rights, brand drift, scenario replay and concurrent review cases. Validate both graph and workflow output.
+
+**How to adapt the current repository:** Extend tests with mock Ads asset associations and optional Merchant catalog fixture; keep Firefly integration tests independent.
+
+**Outputs, failure handling and validation:** Measure lineage recall, rights refusal, deterministic scenario consistency and approval integrity; no actual Ads performance claims.
+
